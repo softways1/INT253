@@ -1,0 +1,39 @@
+{% extends is_staff_view|yesno:'triage/app_base.html,base.html' %}
+
+{% block title %}Priority Queue Rules | Rural Health Tele-Triage{% endblock %}
+
+{% block body %}
+{% if is_staff_view %}
+  {{ block.super }}
+{% else %}
+  <div class="floating-nav-wrap">
+    <header class="floating-nav" role="banner">
+      <a href="/" class="brand-mark">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </span>
+        <span>RuralHealth</span>
+      </a>
+      <nav class="nav-links hidden sm:flex" aria-label="Rules navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/priority-rules/" class="nav-link nav-link--active">Priority Queue Rules</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="/signin/" class="btn-pill btn-pill--ghost">Log in</a>
+        <a href="/signup/" class="btn-pill btn-pill--black">Sign Up</a>
+      </div>
+    </header>
+  </div>
+  <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    {% block rules_inner %}
+    {% include 'triage/partials/priority_rules_body.html' %}
+    {% endblock %}
+  </main>
+{% endif %}
+{% endblock %}
+
+{% block app_content %}
+  {% include 'triage/partials/priority_rules_body.html' %}
+{% endblock %}

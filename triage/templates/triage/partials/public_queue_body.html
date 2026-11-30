@@ -1,0 +1,113 @@
+<div class="space-y-6">
+  <!-- Header Card -->
+  <div class="surface-card p-6 sm:p-8">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-zinc-100">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap mb-1.5">
+          <span class="priority-badge priority-badge--purple">Live Waiting Board</span>
+          <span id="public-ws-status" class="text-xs text-zinc-500 font-medium">Connecting...</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          {{ hospital.display_hospital_name }} &mdash; Waiting Room Queue
+        </h1>
+        <p class="text-sm text-zinc-500 mt-1">
+          Patients are called by clinical urgency and waiting time.
+          <a href="/priority-rules/" class="font-semibold text-lavender-hover hover:text-ink underline underline-offset-2 ml-1">
+            How is the order decided?
+          </a>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <button type="button" id="toggle-privacy-mode-btn" class="btn-pill btn-pill--ghost text-xs py-2 px-3.5">
+          Show Token Only
+        </button>
+        {% if not is_tv_mode %}
+        <button type="button" id="copy-tv-link-btn" class="btn-pill btn-pill--purple text-xs py-2 px-3.5">
+          Copy TV Link
+        </button>
+        <button type="button" id="public-fullscreen-btn" class="btn-pill btn-pill--black text-xs py-2 px-4">
+          Fullscreen TV
+        </button>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- 4 Stat Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+      <div class="p-4 rounded-2xl bg-zinc-50/80 border border-zinc-200/70">
+        <div class="text-xs font-medium text-zinc-500">Waiting</div>
+        <div id="stat-waiting" class="font-heading text-3xl font-bold text-ink mt-1">0</div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-zinc-50/80 border border-zinc-200/70">
+        <div class="text-xs font-medium text-zinc-500">With Doctor</div>
+        <div id="stat-in-treatment" class="font-heading text-3xl font-bold text-ink mt-1">0</div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-zinc-50/80 border border-zinc-200/70">
+        <div class="text-xs font-medium text-zinc-500">Avg Consultation</div>
+        <div class="font-heading text-3xl font-bold text-ink mt-1">~12 <span class="text-sm font-normal text-zinc-500">min</span></div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-zinc-50/80 border border-zinc-200/70">
+        <div class="text-xs font-medium text-zinc-500">Doctor Presence</div>
+        <div id="stat-doctor-presence" class="mt-2">
+          <span class="priority-badge priority-badge--p3"><span class="priority-dot"></span>In Clinic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid: Now in Consultation (Left) & Waiting List (Right) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-4 space-y-4">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 px-1">Now in Consultation</h2>
+      <div id="now-in-consultation-panel">
+        <div class="surface-card p-6 space-y-3">
+          <div class="skeleton h-4 w-28"></div>
+          <div class="skeleton h-7 w-48"></div>
+          <div class="skeleton h-4 w-36"></div>
+        </div>
+      </div>
+
+      <div class="surface-card p-5 text-xs text-zinc-600 leading-relaxed">
+        <div class="font-semibold text-ink mb-1">Clinical Priority Policy</div>
+        Urgent medical cases are always called ahead of routine visits. Within the same priority level, patients waiting longer are called first.
+        <a href="/priority-rules/" class="block mt-2 font-semibold text-lavender-hover hover:underline">
+          Read Priority Queue Rules &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-8 space-y-4">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500">Waiting List</h2>
+        <span id="waiting-count-label" class="text-xs text-zinc-500 font-medium">Order of call</span>
+      </div>
+
+      <div id="public-waiting-list" class="space-y-3">
+        <div class="surface-card p-5 flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="skeleton w-10 h-10 rounded-xl"></div>
+            <div class="space-y-2">
+              <div class="skeleton h-4 w-40"></div>
+              <div class="skeleton h-3 w-24"></div>
+            </div>
+          </div>
+          <div class="skeleton h-6 w-24 rounded-full"></div>
+        </div>
+        <div class="surface-card p-5 flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="skeleton w-10 h-10 rounded-xl"></div>
+            <div class="space-y-2">
+              <div class="skeleton h-4 w-36"></div>
+              <div class="skeleton h-3 w-24"></div>
+            </div>
+          </div>
+          <div class="skeleton h-6 w-24 rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

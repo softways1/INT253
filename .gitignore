@@ -1,0 +1,31 @@
+# Environment & Secrets (NEVER commit .env)
+.env
+.env.*
+!.env.example
+
+# SQLite local database & caches
+*.sqlite3
+db.sqlite3
+db.sqlite3-journal
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Node / Vite dependencies (built bundle in static/react/ IS tracked for zero-build Django serving)
+node_modules/
+frontend/node_modules/
+
+# Collected staticfiles & logs
+staticfiles/
+*.log
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

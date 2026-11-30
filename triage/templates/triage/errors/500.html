@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error | Rural Health Tele-Triage{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex items-center justify-center px-4 py-12">
+  <div class="surface-card surface-card--lg max-w-md w-full p-8 sm:p-10 text-center">
+    <span class="priority-badge priority-badge--p1 mb-4">
+      <span class="priority-dot"></span>
+      Error 500
+    </span>
+    <h1 class="text-3xl font-bold tracking-tight text-ink">Something went wrong</h1>
+    <p class="text-sm text-zinc-600 mt-3 leading-relaxed">
+      We encountered an unexpected server issue. Please refresh the page or return to the clinic home.
+    </p>
+    <div class="mt-7 flex items-center justify-center gap-3 flex-wrap">
+      <a href="/" class="btn-pill btn-pill--black">Return Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

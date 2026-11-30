@@ -1,0 +1,49 @@
+{% extends is_tv_mode|yesno:'base.html,triage/app_base.html' %}
+{% load static %}
+
+{% block title %}Public Waiting Room Board | Rural Health Tele-Triage{% endblock %}
+
+{% block body %}
+{% if is_tv_mode %}
+  <div class="floating-nav-wrap">
+    <header class="floating-nav" role="banner">
+      <div class="brand-mark">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </span>
+        <span>{{ hospital.display_hospital_name }} &mdash; Waiting Room</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="tv-live-clock" class="font-mono text-xs font-semibold text-zinc-600">--:--:--</span>
+        <a href="/priority-rules/" class="text-xs font-medium text-zinc-600 hover:text-ink px-2 py-1">How is the order decided?</a>
+        <button type="button" id="public-fullscreen-btn" class="btn-pill btn-pill--ghost text-xs py-1.5 px-3.5">
+          Fullscreen
+        </button>
+      </div>
+    </header>
+  </div>
+  <main class="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    {% include 'triage/partials/public_queue_body.html' %}
+  </main>
+{% else %}
+  {{ block.super }}
+{% endif %}
+{% endblock %}
+
+{% block app_content %}
+  {% include 'triage/partials/public_queue_body.html' %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.PUBLIC_QUEUE_CONFIG = {
+    token: "{{ public_token|escapejs }}",
+    shareUrl: "{{ share_url|escapejs }}",
+    isTvMode: {{ is_tv_mode|yesno:"true,false" }},
+    doctorStatus: {{ doctor_status_json|safe }},
+  };
+</script>
+<script src="{% static 'js/public_queue.js' %}?v=pinkblue6"></script>
+{% endblock %}

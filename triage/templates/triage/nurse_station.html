@@ -1,0 +1,287 @@
+{% extends 'triage/app_base.html' %}
+{% load static %}
+
+{% block title %}Nurse Station | Rural Health Tele-Triage{% endblock %}
+
+{% block app_content %}
+<div class="max-w-6xl mx-auto space-y-6 pb-20">
+  <!-- Clean Page Header -->
+  <div class="surface-card p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Nurse Station</h1>
+      <p class="text-sm text-zinc-500 mt-1">
+        Check in a patient with vital signs, symptoms, and medical slips. Urgent cases move automatically to the front.
+      </p>
+    </div>
+    <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+      <button type="button" id="fill-baseline-btn" class="btn-pill btn-pill--purple text-xs py-2 px-4">
+        Fill Normal Vitals
+      </button>
+      <a href="/public/" class="btn-pill btn-pill--black text-xs py-2 px-4">
+        Waiting Board
+      </a>
+    </div>
+  </div>
+
+  <!-- Result Banner -->
+  <div id="nurse-result-banner" class="hidden surface-card p-5"></div>
+
+  <form id="nurse-intake-form" novalidate class="space-y-6">
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT COLUMN (7 cols): Patient Details, Vitals & Symptoms -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Card 1: Patient Identification & Vitals -->
+        <section class="surface-card p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-zinc-100">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-lavender-soft text-ink flex items-center justify-center font-mono text-xs font-bold">
+                01
+              </span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-ink">Patient &amp; Vital Signs</h2>
+                <p class="text-xs text-zinc-500">Live clinical range feedback updates as you type.</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-full">Required</span>
+          </div>
+
+          <div>
+            <label for="patientName" class="block text-xs font-semibold text-zinc-700 mb-1.5">
+              Patient Full Name <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <input
+                type="text"
+                id="patientName"
+                name="patientName"
+                placeholder="e.g., Rameshwar Yadav"
+                required
+                class="field-input pl-10"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Heart Rate -->
+            <div class="p-4 rounded-2xl bg-zinc-50/70 border border-zinc-200/80 space-y-2.5 transition-colors" id="tile-heartRate">
+              <div class="flex items-center justify-between gap-2">
+                <label for="heartRate" class="text-xs font-semibold text-zinc-800 flex items-center gap-1.5">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                  <span>Heart Rate <span class="text-red-500">*</span></span>
+                </label>
+                <span class="text-[11px] text-zinc-500 font-mono">60&ndash;100</span>
+              </div>
+              <div class="relative">
+                <input type="number" id="heartRate" name="heartRate" min="20" max="260" placeholder="76" required class="field-input font-mono pr-14" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-zinc-400">BPM</span>
+              </div>
+              <p id="hint-heartRate" class="text-[11px] text-zinc-500 min-h-[16px]">Normal adult resting pulse</p>
+            </div>
+
+            <!-- Temperature -->
+            <div class="p-4 rounded-2xl bg-zinc-50/70 border border-zinc-200/80 space-y-2.5 transition-colors" id="tile-temperatureF">
+              <div class="flex items-center justify-between gap-2">
+                <label for="temperatureF" class="text-xs font-semibold text-zinc-800 flex items-center gap-1.5">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500">
+                    <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
+                  </svg>
+                  <span>Temperature <span class="text-red-500">*</span></span>
+                </label>
+                <span class="text-[11px] text-zinc-500 font-mono">97.8&ndash;99.1</span>
+              </div>
+              <div class="relative">
+                <input type="number" step="0.1" id="temperatureF" name="temperatureF" min="90" max="110" placeholder="98.6" required class="field-input font-mono pr-12" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-zinc-400">&deg;F</span>
+              </div>
+              <p id="hint-temperatureF" class="text-[11px] text-zinc-500 min-h-[16px]">Normal oral body temperature</p>
+            </div>
+
+            <!-- Systolic BP -->
+            <div class="p-4 rounded-2xl bg-zinc-50/70 border border-zinc-200/80 space-y-2.5 transition-colors" id="tile-systolicBP">
+              <div class="flex items-center justify-between gap-2">
+                <label for="systolicBP" class="text-xs font-semibold text-zinc-800 flex items-center gap-1.5">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                  <span>Systolic BP <span class="text-red-500">*</span></span>
+                </label>
+                <span class="text-[11px] text-zinc-500 font-mono">90&ndash;120</span>
+              </div>
+              <div class="relative">
+                <input type="number" id="systolicBP" name="systolicBP" min="40" max="300" placeholder="120" required class="field-input font-mono pr-16" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-zinc-400">mmHg</span>
+              </div>
+              <p id="hint-systolicBP" class="text-[11px] text-zinc-500 min-h-[16px]">Upper blood pressure reading</p>
+            </div>
+
+            <!-- Diastolic BP -->
+            <div class="p-4 rounded-2xl bg-zinc-50/70 border border-zinc-200/80 space-y-2.5 transition-colors" id="tile-diastolicBP">
+              <div class="flex items-center justify-between gap-2">
+                <label for="diastolicBP" class="text-xs font-semibold text-zinc-800 flex items-center gap-1.5">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                  <span>Diastolic BP <span class="text-red-500">*</span></span>
+                </label>
+                <span class="text-[11px] text-zinc-500 font-mono">60&ndash;80</span>
+              </div>
+              <div class="relative">
+                <input type="number" id="diastolicBP" name="diastolicBP" min="30" max="180" placeholder="80" required class="field-input font-mono pr-16" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-zinc-400">mmHg</span>
+              </div>
+              <p id="hint-diastolicBP" class="text-[11px] text-zinc-500 min-h-[16px]">Lower blood pressure reading</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Verbal Complaints -->
+        <section class="surface-card p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3 pb-4 border-b border-zinc-100">
+            <span class="w-8 h-8 rounded-xl bg-lavender-soft text-ink flex items-center justify-center font-mono text-xs font-bold">
+              02
+            </span>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-ink">Complaints &amp; Symptoms</h2>
+              <p class="text-xs text-zinc-500">Tap quick tags or write what the patient reports.</p>
+            </div>
+          </div>
+
+          <div id="complaint-chips" class="flex flex-wrap gap-2"></div>
+
+          <div>
+            <label for="patientVerbalNotes" class="sr-only">Verbal complaints and notes</label>
+            <textarea
+              id="patientVerbalNotes"
+              name="patientVerbalNotes"
+              rows="3"
+              placeholder="Describe pain location, duration, fever onset, breathing difficulty, or dizziness..."
+              class="field-input leading-relaxed"
+            ></textarea>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN (5 cols): Live Intake Preview & Prescription Upload -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+        <!-- Live Intake Summary Card -->
+        <section class="surface-card p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Live Intake Check</span>
+            <span id="live-acuity-badge" class="priority-badge priority-badge--purple">
+              <span class="priority-dot"></span>
+              <span>Awaiting Vitals</span>
+            </span>
+          </div>
+
+          <div>
+            <div id="summary-patient-name" class="font-heading text-lg font-bold text-ink truncate">New Patient</div>
+            <div class="grid grid-cols-3 gap-2 mt-3">
+              <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/70">
+                <div class="text-[10px] font-medium uppercase text-zinc-400">Pulse</div>
+                <div id="summary-hr" class="font-mono text-sm font-bold text-ink mt-0.5">-- bpm</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/70">
+                <div class="text-[10px] font-medium uppercase text-zinc-400">Temp</div>
+                <div id="summary-temp" class="font-mono text-sm font-bold text-ink mt-0.5">-- &deg;F</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/70">
+                <div class="text-[10px] font-medium uppercase text-zinc-400">BP</div>
+                <div id="summary-bp" class="font-mono text-sm font-bold text-ink mt-0.5">--/--</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-zinc-500 flex items-center justify-between pt-2 border-t border-zinc-100">
+            <span id="summary-checklist">0 of 5 required fields completed</span>
+            <span id="summary-doc-count" class="font-mono">0 slips</span>
+          </div>
+        </section>
+
+        <!-- Card 3: Prescriptions & Lab Reports Upload -->
+        <section class="surface-card p-6 space-y-4">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-zinc-100">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-lavender-soft text-ink flex items-center justify-center font-mono text-xs font-bold">
+                03
+              </span>
+              <div>
+                <h2 class="text-base font-bold text-ink">Medical Slips (OCR)</h2>
+                <p class="text-[11px] text-zinc-500">Optional &bull; PNG, JPG, WEBP, PDF</p>
+              </div>
+            </div>
+            <button type="button" id="clear-files-btn" class="hidden btn-pill btn-pill--danger-soft text-xs py-1 px-3">
+              Clear
+            </button>
+          </div>
+
+          <div id="uploaded-files-list" class="hidden space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+
+          <div
+            id="nurse-dropzone"
+            tabindex="0"
+            role="button"
+            aria-label="Upload prescription or lab report files"
+            class="rounded-2xl border-2 border-dashed border-zinc-300 hover:border-lavender bg-zinc-50/70 hover:bg-lavender-soft/30 p-7 text-center cursor-pointer transition-all"
+          >
+            <input
+              type="file"
+              id="recordImagesInput"
+              accept="image/png,image/jpeg,image/webp,application/pdf"
+              multiple
+              class="hidden"
+            />
+            <div class="w-11 h-11 rounded-2xl bg-white border border-zinc-200 flex items-center justify-center mx-auto mb-3 text-ink shadow-xs">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" x2="12" y1="3" y2="15" />
+              </svg>
+            </div>
+            <p id="dropzone-title" class="text-sm font-semibold text-ink">Drag &amp; drop prescriptions or lab slips</p>
+            <p class="text-xs text-zinc-500 mt-1">or click to browse (up to 10 files)</p>
+          </div>
+
+          <div id="upload-progress-wrap" class="hidden space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-medium text-zinc-600">
+              <span id="upload-progress-label">Uploading documents...</span>
+              <span id="upload-progress-pct" class="font-mono">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-zinc-100 overflow-hidden">
+              <div id="upload-progress-bar" class="h-full bg-lavender transition-all duration-150" style="width:0%"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Submit Bar -->
+    <div class="sticky bottom-4 z-20">
+      <div class="surface-card px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-zinc-500">
+          Priority score and queue placement update immediately upon submission.
+        </div>
+        <div class="flex items-center gap-3 justify-end">
+          <button type="button" id="reset-nurse-form-btn" class="btn-pill btn-pill--ghost text-xs py-2.5 px-4">
+            Clear Form
+          </button>
+          <button type="submit" id="submit-nurse-btn" class="btn-pill btn-pill--black py-2.5 px-6">
+            Submit Patient Record
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/nurse_station.js' %}?v=pinkblue6"></script>
+{% endblock %}

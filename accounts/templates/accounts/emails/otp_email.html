@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ heading }}</title>
+  </head>
+  <body style="margin:0;padding:32px 16px;background-color:#F6F6F7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0A0A0A;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;margin:0 auto;">
+      <tr>
+        <td style="background:#FFFFFF;border:1px solid #EAEAEF;border-radius:24px;padding:36px 32px;box-shadow:0 12px 32px rgba(15,15,30,0.06);">
+          <div style="font-size:15px;font-weight:700;letter-spacing:-0.02em;color:#0A0A0A;margin-bottom:24px;">
+            Rural Health Tele-Triage
+          </div>
+
+          <h1 style="margin:0 0 10px;font-size:22px;line-height:1.25;letter-spacing:-0.025em;color:#0A0A0A;">
+            {{ heading }}
+          </h1>
+          <p style="margin:0 0 24px;font-size:14px;line-height:1.55;color:#52525B;">
+            {{ intro }}
+          </p>
+
+          <div style="background:#F2EEFE;border:1px solid #D8CEFD;border-radius:16px;padding:20px;text-align:center;margin-bottom:24px;">
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#5B3FD9;margin-bottom:8px;">
+              6-Digit Verification Code
+            </div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:32px;font-weight:700;letter-spacing:0.25em;color:#0A0A0A;">
+              {{ otp_code }}
+            </div>
+          </div>
+
+          <p style="margin:0 0 8px;font-size:13px;color:#52525B;line-height:1.5;">
+            This code expires in <strong>{{ expires_minutes }} minutes</strong> and allows up to 5 attempts.
+          </p>
+          <p style="margin:0;font-size:12px;color:#71717A;line-height:1.5;">
+            If you did not request this code for {{ user.email }}, you can safely ignore this message.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

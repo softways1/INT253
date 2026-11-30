@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Rural Health Tele-Triage — Design Tokens
+   Derived from the Meizon HR / Dribbble #25788144 design language.
+   ========================================================================== */
+
+:root {
+  /* Surface & Canvas */
+  --bg-canvas: #F6F6F7;
+  --bg-surface: #FFFFFF;
+  --bg-surface-translucent: rgba(255, 255, 255, 0.92);
+  --bg-subtle: #F1F1F4;
+  --bg-muted: #EAEAEF;
+
+  /* Grid Pattern */
+  --grid-size: 64px;
+  --grid-line: rgba(10, 10, 10, 0.04);
+
+  /* Ambient Hero & App Canvas Glows */
+  --glow-blue: rgba(158, 208, 255, 0.86);
+  --glow-periwinkle: rgba(194, 188, 255, 0.74);
+  --glow-lavender: rgba(216, 202, 255, 0.68);
+  --glow-pink: rgba(250, 204, 236, 0.64);
+
+  /* Ink & Typography Colors */
+  --text-primary: #0A0A0A;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --text-inverse: #FFFFFF;
+
+  /* Brand & Accent */
+  --accent-primary: #FBCFE8;
+  --accent-primary-hover: #F9B4DA;
+  --accent-primary-text: #1E1B4B;
+  --accent-blue: #DBEAFE;
+  --accent-blue-hover: #BFDBFE;
+  --accent-blue-text: #1E3A8A;
+  --accent-purple: #9F85F5;
+  --accent-purple-hover: #8B6FF0;
+  --accent-purple-soft: #F2EEFE;
+  --accent-purple-border: rgba(159, 133, 245, 0.55);
+
+  /* Borders */
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.18);
+
+  /* Medical Acuity Status Tokens (Pastel Badges & Dots Only) */
+  --p1-bg: #FEF2F2;
+  --p1-text: #B91C1C;
+  --p1-border: #FECACA;
+  --p1-dot: #EF4444;
+
+  --p2-bg: #FFFBEB;
+  --p2-text: #B45309;
+  --p2-border: #FDE68A;
+  --p2-dot: #F59E0B;
+
+  --p3-bg: #ECFDF5;
+  --p3-text: #047857;
+  --p3-border: #A7F3D0;
+  --p3-dot: #10B981;
+
+  --info-bg: #F3F0FF;
+  --info-text: #5B21B6;
+  --info-border: #DDD6FE;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing Scale (4px / 8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Border Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 2px 8px rgba(10, 10, 15, 0.04);
+  --shadow-nav: 0 10px 34px rgba(15, 15, 30, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 18px 50px rgba(15, 15, 30, 0.05), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 24px 60px rgba(15, 15, 30, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-pill: 0 8px 20px rgba(10, 10, 10, 0.14);
+  --shadow-purple: 0 8px 20px rgba(159, 133, 245, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 450ms;
+}

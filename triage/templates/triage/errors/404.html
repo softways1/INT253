@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found | Rural Health Tele-Triage{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex items-center justify-center px-4 py-12">
+  <div class="surface-card surface-card--lg max-w-md w-full p-8 sm:p-10 text-center">
+    <span class="priority-badge priority-badge--purple mb-4">Error 404</span>
+    <h1 class="text-3xl font-bold tracking-tight text-ink">Page not found</h1>
+    <p class="text-sm text-zinc-600 mt-3 leading-relaxed">
+      The clinic page or waiting-room link you opened does not exist or may have changed.
+    </p>
+    <div class="mt-7 flex items-center justify-center gap-3 flex-wrap">
+      <a href="/" class="btn-pill btn-pill--black">Go to Home</a>
+      <a href="/priority-rules/" class="btn-pill btn-pill--ghost">Priority Rules</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'accounts/auth_base.html' %}
+
+{% block title %}Sign In | Rural Health Tele-Triage{% endblock %}
+
+{% block auth_content %}
+<div class="mb-6">
+  <span class="priority-badge priority-badge--purple mb-3">Clinic Staff Access</span>
+  <h1 class="text-2xl font-bold tracking-tight text-ink">Sign in to your clinic</h1>
+  <p class="text-sm text-zinc-500 mt-1.5">
+    Access your Nurse Station, Doctor Console, and live patient queue.
+  </p>
+</div>
+
+{% if error %}
+<div class="mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs font-medium text-red-800" role="alert">
+  {{ error }}
+</div>
+{% endif %}
+
+<form method="post" action="/signin/" novalidate class="space-y-4">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next_url|default:'/doctor/' }}" />
+
+  <div>
+    <label for="id_login_email" class="block text-xs font-semibold text-zinc-700 mb-1.5">Email Address</label>
+    <input
+      type="email"
+      id="id_login_email"
+      name="email"
+      value="{{ email|default:'' }}"
+      autocomplete="email"
+      placeholder="doctor@ruralphc.org"
+      required
+      class="field-input"
+    />
+  </div>
+
+  <div>
+    <div class="flex items-center justify-between mb-1.5">
+      <label for="id_login_password" class="text-xs font-semibold text-zinc-700">Password</label>
+      <a href="/forgot-password/" class="text-xs font-medium text-lavender-hover hover:text-ink transition-colors">
+        Forgot password?
+      </a>
+    </div>
+    <div class="relative">
+      <input
+        type="password"
+        id="id_login_password"
+        name="password"
+        autocomplete="current-password"
+        placeholder="Enter your password"
+        required
+        class="field-input pr-11"
+      />
+      <button
+        type="button"
+        data-toggle-password="id_login_password"
+        aria-label="Show password"
+        class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-800 p-1 rounded-lg cursor-pointer"
+      >
+        <svg data-eye-open width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg data-eye-closed class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+          <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+          <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+          <line x1="2" x2="22" y1="2" y2="22" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <label class="inline-flex items-center gap-2.5 text-xs text-zinc-600 cursor-pointer select-none">
+    <input
+      type="checkbox"
+      name="remember_me"
+      {% if remember_me %}checked{% endif %}
+      class="w-4 h-4 rounded border-zinc-300 accent-[#EC4899]"
+    />
+    <span>Keep me signed in on this clinic terminal</span>
+  </label>
+
+  <button type="submit" class="btn-pill btn-pill--black btn-pill--lg w-full mt-2">
+    Sign In
+  </button>
+</form>
+
+<p class="mt-6 text-center text-xs text-zinc-500">
+  New clinic?
+  <a href="/signup/" class="font-semibold text-ink hover:underline">Create an account</a>
+</p>
+{% endblock %}
+
+{% block extra_scripts %}
+{% if success_toast %}
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    window.TriageUI.showToast('{{ success_toast|escapejs }}', 'success');
+  });
+</script>
+{% endif %}
+{% endblock %}

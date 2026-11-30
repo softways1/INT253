@@ -1,0 +1,211 @@
+{% extends 'accounts/auth_base.html' %}
+
+{% block title %}{{ page_title }} | Rural Health Tele-Triage{% endblock %}
+
+{% block auth_content %}
+<div class="mb-6">
+  <span class="priority-badge priority-badge--purple mb-3">One-Time Verification</span>
+  <h1 class="text-2xl font-bold tracking-tight text-ink">{{ page_title }}</h1>
+  <p class="text-sm text-zinc-500 mt-1.5">{{ subtitle }}</p>
+</div>
+
+{% if error %}
+<div class="mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs font-medium text-red-800" role="alert">
+  {{ error }}
+</div>
+{% endif %}
+
+{% if is_console_dev %}
+<div class="mb-5 p-3.5 rounded-2xl bg-lavender-soft border border-lavender/40 text-xs text-zinc-700 leading-relaxed">
+  <div class="font-semibold text-ink">Development Email Mode</div>
+  <p class="mt-0.5">
+    SMTP is not configured in <code class="font-mono">.env</code>, so emails are printed to the server terminal instead of your inbox.
+    {% if dev_otp_code %}
+      Your signup code is <strong id="dev-otp-code" class="font-mono text-ink tracking-wider">{{ dev_otp_code }}</strong>.
+    {% else %}
+      Check the server terminal for the 6-digit code.
+    {% endif %}
+  </p>
+</div>
+{% endif %}
+
+<form method="post" action="{{ form_action }}" id="otp-form" class="space-y-5">
+  {% csrf_token %}
+  <input type="hidden" name="otp_code" id="otp-combined-input" value="" />
+
+  <div>
+    <div class="flex items-center justify-between mb-2">
+      <label for="otp-digit-0" class="text-xs font-semibold text-zinc-700">6-Digit Code</label>
+      <span id="otp-expiry-timer" class="text-xs font-mono font-semibold text-zinc-600">05:00</span>
+    </div>
+
+    <div class="otp-grid" role="group" aria-label="6-digit verification code">
+      <input id="otp-digit-0" name="digit_0" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" class="otp-box" aria-label="Digit 1" required />
+      <input id="otp-digit-1" name="digit_1" type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 2" required />
+      <input id="otp-digit-2" name="digit_2" type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 3" required />
+      <input id="otp-digit-3" name="digit_3" type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 4" required />
+      <input id="otp-digit-4" name="digit_4" type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 5" required />
+      <input id="otp-digit-5" name="digit_5" type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 6" required />
+    </div>
+
+    <div class="mt-2.5 flex items-center justify-between text-[11px] text-zinc-500">
+      <span>Paste full 6-digit code directly</span>
+      <span>Attempts left: <strong class="text-ink">{{ attempts_left }}/5</strong></span>
+    </div>
+  </div>
+
+  <button type="submit" id="verify-otp-submit" class="btn-pill btn-pill--black btn-pill--lg w-full">
+    Verify Code
+  </button>
+</form>
+
+<div class="mt-6 pt-5 border-t border-zinc-100 flex items-center justify-between gap-3 text-xs">
+  <button
+    type="button"
+    id="resend-otp-btn"
+    class="btn-pill btn-pill--ghost text-xs py-1.5 px-3.5 disabled:opacity-50 disabled:cursor-not-allowed"
+  >
+    Resend code
+  </button>
+  <a href="{{ back_url }}" class="font-medium text-zinc-500 hover:text-ink transition-colors">
+    {{ back_label }}
+  </a>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    const boxes = Array.from(document.querySelectorAll('.otp-box'));
+    const combinedInput = document.getElementById('otp-combined-input');
+    const form = document.getElementById('otp-form');
+    const expiryEl = document.getElementById('otp-expiry-timer');
+    const resendBtn = document.getElementById('resend-otp-btn');
+
+    let expiresIn = Number('{{ expires_in|default:300 }}');
+    let cooldown = Number('{{ cooldown|default:0 }}');
+
+    function syncCombined() {
+      combinedInput.value = boxes.map((b) => b.value.replace(/\D/g, '')).join('');
+    }
+
+    boxes.forEach((box, idx) => {
+      box.addEventListener('input', (e) => {
+        const cleaned = e.target.value.replace(/\D/g, '');
+        if (cleaned.length > 1) {
+          cleaned.slice(0, 6).split('').forEach((ch, offset) => {
+            if (boxes[idx + offset]) boxes[idx + offset].value = ch;
+          });
+          const nextIdx = Math.min(5, idx + cleaned.length);
+          boxes[nextIdx].focus();
+        } else {
+          e.target.value = cleaned;
+          if (cleaned && idx < 5) boxes[idx + 1].focus();
+        }
+        syncCombined();
+      });
+
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          boxes[idx - 1].focus();
+        }
+        if (e.key === 'ArrowLeft' && idx > 0) {
+          e.preventDefault();
+          boxes[idx - 1].focus();
+        }
+        if (e.key === 'ArrowRight' && idx < 5) {
+          e.preventDefault();
+          boxes[idx + 1].focus();
+        }
+      });
+
+      box.addEventListener('paste', (e) => {
+        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+        if (!pasted) return;
+        e.preventDefault();
+        pasted.slice(0, 6).split('').forEach((ch, i) => {
+          if (boxes[i]) boxes[i].value = ch;
+        });
+        boxes[Math.min(5, pasted.length - 1)].focus();
+        syncCombined();
+      });
+    });
+
+    if (boxes[0]) boxes[0].focus();
+
+    form.addEventListener('submit', (e) => {
+      syncCombined();
+      if (combinedInput.value.length !== 6) {
+        e.preventDefault();
+        window.TriageUI.showToast('Please enter all 6 digits of your code.', 'error');
+      }
+    });
+
+    function renderTimers() {
+      if (expiresIn > 0) {
+        const m = String(Math.floor(expiresIn / 60)).padStart(2, '0');
+        const s = String(expiresIn % 60).padStart(2, '0');
+        expiryEl.textContent = `${m}:${s}`;
+        expiryEl.style.color = expiresIn <= 30 ? '#B91C1C' : '#52525B';
+      } else {
+        expiryEl.textContent = 'Expired';
+        expiryEl.style.color = '#B91C1C';
+      }
+
+      if (cooldown > 0) {
+        resendBtn.disabled = true;
+        resendBtn.textContent = `Resend code (${cooldown}s)`;
+      } else {
+        resendBtn.disabled = false;
+        resendBtn.textContent = 'Resend code';
+      }
+    }
+
+    renderTimers();
+    setInterval(() => {
+      if (expiresIn > 0) expiresIn -= 1;
+      if (cooldown > 0) cooldown -= 1;
+      renderTimers();
+    }, 1000);
+
+    resendBtn.addEventListener('click', async () => {
+      resendBtn.disabled = true;
+      try {
+        const res = await fetch('{{ resend_url }}', {
+          method: 'POST',
+          headers: {
+            'X-CSRFToken': window.TriageUI.getCookie('csrftoken'),
+          },
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (data.cooldown) cooldown = data.cooldown;
+          window.TriageUI.showToast(data.error || 'Could not resend code.', 'error');
+          renderTimers();
+          return;
+        }
+        expiresIn = data.expiresIn || 300;
+        cooldown = data.cooldown || 60;
+        if (data.devOtp) {
+          const devOtpEl = document.getElementById('dev-otp-code');
+          if (devOtpEl) devOtpEl.textContent = data.devOtp;
+        }
+        boxes.forEach((b) => { b.value = ''; });
+        if (boxes[0]) boxes[0].focus();
+        syncCombined();
+        renderTimers();
+        window.TriageUI.showToast(data.message || 'Verification code resent.', 'success');
+      } catch (err) {
+        window.TriageUI.showToast('Network error while resending code.', 'error');
+        resendBtn.disabled = false;
+      }
+    });
+
+    {% if sent_notice %}
+    window.addEventListener('DOMContentLoaded', () => {
+      window.TriageUI.showToast('A 6-digit verification code was sent to your email.', 'success');
+    });
+    {% endif %}
+  })();
+</script>
+{% endblock %}

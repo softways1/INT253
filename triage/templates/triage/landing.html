@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+
+{% block title %}Rural Health Tele-Triage | Priority Queue &amp; Patient Care{% endblock %}
+
+{% block body %}
+<!-- Floating White Pill Navbar -->
+<div class="floating-nav-wrap">
+  <header class="floating-nav" role="banner">
+    <a href="/" class="brand-mark">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+      </span>
+      <span>RuralHealth</span>
+    </a>
+
+    <nav class="nav-links hidden md:flex" aria-label="Primary navigation">
+      <a href="#mission" class="nav-link nav-link--active">Our Mission</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="/priority-rules/" class="nav-link">Priority Rules</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      {% if is_authenticated_verified %}
+      <a href="/doctor/" class="btn-pill btn-pill--black">Open Console</a>
+      {% else %}
+      <a href="/signin/" class="hidden sm:inline-flex btn-pill btn-pill--ghost">
+        Log in
+      </a>
+      <a href="/signup/" class="btn-pill btn-pill--black">Sign Up</a>
+      {% endif %}
+
+      <button
+        type="button"
+        id="mobile-nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="md:hidden p-2 rounded-full hover:bg-zinc-100 text-zinc-700 cursor-pointer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-nav-drawer" class="hidden md:hidden max-w-[1320px] mx-auto mt-2 surface-card p-4 space-y-1">
+    <a href="#mission" class="block px-3 py-2 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">Our Mission</a>
+    <a href="#how-it-works" class="block px-3 py-2 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">How It Works</a>
+    <a href="/priority-rules/" class="block px-3 py-2 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">Priority Queue Rules</a>
+    <a href="#faq" class="block px-3 py-2 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">FAQ</a>
+    {% if not is_authenticated_verified %}
+    <a href="/signin/" class="block px-3 py-2 rounded-xl text-sm font-semibold text-ink hover:bg-zinc-100">Log in</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="relative pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 overflow-hidden">
+  <!-- Decorative Bottom-Left & Bottom-Right Lavender Glass Tiles -->
+  <div class="corner-tiles corner-tiles--left" aria-hidden="true">
+    <div class="corner-tile"></div>
+    <div class="corner-tile corner-tile--ghost"></div>
+    <div class="corner-tile corner-tile--ghost"></div>
+    <div class="corner-tile"></div>
+  </div>
+  <div class="corner-tiles corner-tiles--right" aria-hidden="true">
+    <div class="corner-tile corner-tile--ghost"></div>
+    <div class="corner-tile"></div>
+    <div class="corner-tile"></div>
+    <div class="corner-tile corner-tile--ghost"></div>
+  </div>
+
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <h1 class="hero-title mx-auto max-w-3xl">
+      Care That Reaches <span class="hero-highlight">Every</span> Patient, Fast
+    </h1>
+
+    <p class="mt-6 text-base sm:text-lg text-zinc-600 max-w-xl mx-auto leading-relaxed">
+      Priority triage, handwritten slip reading, and a calm live waiting-room board crafted for rural clinics and primary health centers.
+    </p>
+
+    <div class="mt-8 flex items-center justify-center gap-3 flex-wrap">
+      <a href="/priority-rules/" class="btn-pill btn-pill--black btn-pill--lg">
+        How Priority Works
+      </a>
+      {% if is_authenticated_verified %}
+      <a href="/doctor/" class="btn-pill btn-pill--purple btn-pill--lg">
+        Open Clinic Console
+      </a>
+      {% else %}
+      <a href="/signin/" class="btn-pill btn-pill--purple btn-pill--lg">
+        Clinic Staff Sign In
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL NOTE ABOUT RURALHEALTH -->
+<section id="mission" class="px-4 pb-16 sm:pb-20">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <article class="surface-card surface-card--lg p-7 sm:p-11 reveal-on-scroll">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <span class="priority-badge priority-badge--purple">Why RuralHealth Exists</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-snug">
+            When every minute counts, arrival order is never enough.
+          </h2>
+          <div class="flex items-center gap-2 pt-2 flex-wrap">
+            <span class="priority-badge priority-badge--p1"><span class="priority-dot"></span>Urgency First</span>
+            <span class="priority-badge priority-badge--p2"><span class="priority-dot"></span>Wait-Time Fair</span>
+            <span class="priority-badge priority-badge--p3"><span class="priority-dot"></span>Calm Clarity</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4 text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+          <p>
+            In rural outpatient clinics and primary health centers, dozens of families arrive before dawn—some for routine checkups, others silently carrying acute chest pain, dangerously high blood pressure, or severe fever. Traditional paper token registers treat every visit as identical, leaving critical patients waiting while staff juggle clipboards.
+          </p>
+          <p>
+            <strong class="text-ink font-semibold">RuralHealth</strong> turns check-in into a calm, structured clinical safety net. At the nurse desk, routine vitals, spoken symptoms, and photos of previous medical slips are evaluated together into a transparent 0&ndash;100 clinical priority score. Urgent cases move straight to the top of the doctor's queue in real time, while patients in the same tier advance fairly by how long they have waited.
+          </p>
+          <p>
+            Meanwhile, the waiting-room board keeps every family informed—showing live call order, approximate consultation pace, and whether the doctor has stepped out for emergency ward rounds—without ever exposing private medical notes.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="surface-card p-6 sm:p-7 reveal-on-scroll">
+        <div class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Built for Real OPDs</div>
+        <h3 class="text-base font-bold text-ink">Zero guesswork at triage</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          Clear P1 Critical, P2 Moderate, and P3 Stable levels help nurses and physicians spot deteriorating vitals the moment a patient checks in.
+        </p>
+      </div>
+
+      <div class="surface-card p-6 sm:p-7 reveal-on-scroll">
+        <div class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Dignity in the Waiting Room</div>
+        <h3 class="text-base font-bold text-ink">Transparent, private boards</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          Each clinic gets a shareable waiting-room TV screen showing only queue position, wait duration, and optional token numbers.
+        </p>
+      </div>
+
+      <div class="surface-card p-6 sm:p-7 reveal-on-scroll">
+        <div class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Resilient by Design</div>
+        <h3 class="text-base font-bold text-ink">Always ready when needed</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          Built on Django with automatic local acuity scoring and isolated hospital queues so busy clinics keep moving even on patchy connections.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-STEP HOW IT WORKS -->
+<section id="how-it-works" class="px-4 py-14 sm:py-18">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal-on-scroll">
+      <span class="priority-badge priority-badge--purple mb-3">How It Works</span>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">From registration desk to doctor room in seconds</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="surface-card p-7 reveal-on-scroll">
+        <div class="font-mono text-xs font-bold text-lavender-hover mb-3">STEP 01</div>
+        <h3 class="text-lg font-bold">Nurse records vitals &amp; slips</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          Enter pulse, BP, temperature, spoken symptoms, and attach photos of previous prescriptions or lab notes.
+        </p>
+      </div>
+      <div class="surface-card p-7 reveal-on-scroll">
+        <div class="font-mono text-xs font-bold text-lavender-hover mb-3">STEP 02</div>
+        <h3 class="text-lg font-bold">Clinical priority score calculated</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          Each patient receives a 0&ndash;100 urgency score and is placed in P1, P2, or P3 with wait-time ordering inside their tier.
+        </p>
+      </div>
+      <div class="surface-card p-7 reveal-on-scroll">
+        <div class="font-mono text-xs font-bold text-lavender-hover mb-3">STEP 03</div>
+        <h3 class="text-lg font-bold">Doctor &amp; TV board update live</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          The doctor console highlights urgent arrivals immediately while the waiting-room screen keeps patients calmly informed.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="px-4 py-10">
+  <div class="max-w-5xl mx-auto surface-card p-7 sm:p-10 reveal-on-scroll">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      <div>
+        <div class="font-heading text-3xl sm:text-4xl font-bold text-ink">&lt; 3 sec</div>
+        <div class="text-xs text-zinc-500 mt-1">Real-time queue broadcast</div>
+      </div>
+      <div>
+        <div class="font-heading text-3xl sm:text-4xl font-bold text-ink">0 &ndash; 100</div>
+        <div class="text-xs text-zinc-500 mt-1">Structured urgency scale</div>
+      </div>
+      <div>
+        <div class="font-heading text-3xl sm:text-4xl font-bold text-ink">3 Tiers</div>
+        <div class="text-xs text-zinc-500 mt-1">P1 Critical, P2 Moderate, P3 Stable</div>
+      </div>
+      <div>
+        <div class="font-heading text-3xl sm:text-4xl font-bold text-ink">100%</div>
+        <div class="text-xs text-zinc-500 mt-1">Isolated hospital workspaces</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ACCORDION -->
+<section id="faq" class="px-4 py-16 sm:py-20">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-10 reveal-on-scroll">
+      <span class="priority-badge priority-badge--purple mb-3">Questions</span>
+      <h2 class="text-3xl font-bold tracking-tight">Frequently asked questions</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="surface-card overflow-hidden">
+        <button
+          type="button"
+          data-accordion-trigger="landing-faq-1"
+          aria-expanded="false"
+          class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-semibold text-sm sm:text-base text-ink cursor-pointer"
+        >
+          <span>Does each clinic get its own private patient queue?</span>
+          <svg data-accordion-chevron width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="transition-transform shrink-0 text-zinc-500">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div id="landing-faq-1" class="hidden px-6 pb-5 text-sm text-zinc-600 leading-relaxed">
+          Yes. Every verified clinic account manages its own isolated queue, doctor presence state, and unique shareable waiting-room TV link.
+        </div>
+      </div>
+
+      <div class="surface-card overflow-hidden">
+        <button
+          type="button"
+          data-accordion-trigger="landing-faq-2"
+          aria-expanded="false"
+          class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-semibold text-sm sm:text-base text-ink cursor-pointer"
+        >
+          <span>What happens if the clinic internet slows down or has no external API key?</span>
+          <svg data-accordion-chevron width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="transition-transform shrink-0 text-zinc-500">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div id="landing-faq-2" class="hidden px-6 pb-5 text-sm text-zinc-600 leading-relaxed">
+          The system automatically runs a local clinical acuity evaluation and local OCR fallback so nurse registration and doctor queue sorting never stop.
+        </div>
+      </div>
+
+      <div class="surface-card overflow-hidden">
+        <button
+          type="button"
+          data-accordion-trigger="landing-faq-3"
+          aria-expanded="false"
+          class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-semibold text-sm sm:text-base text-ink cursor-pointer"
+        >
+          <span>Do patients on the waiting-room TV see private medical notes?</span>
+          <svg data-accordion-chevron width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="transition-transform shrink-0 text-zinc-500">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div id="landing-faq-3" class="hidden px-6 pb-5 text-sm text-zinc-600 leading-relaxed">
+          No. The public waiting-room display only shares queue position, patient name or token number, priority level badge, and waiting duration.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-zinc-200/80 bg-white/70 px-4 py-8 mt-auto">
+  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+    <div class="flex items-center gap-2.5 font-heading font-semibold text-ink">
+      <span class="brand-icon w-6 h-6 rounded-lg" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+      </span>
+      <span>Rural Health Tele-Triage</span>
+    </div>
+    <div class="flex items-center gap-5 flex-wrap">
+      <a href="/priority-rules/" class="hover:text-ink transition-colors">Priority Queue Rules</a>
+      <a href="/signin/" class="hover:text-ink transition-colors">Sign In</a>
+      <a href="/signup/" class="hover:text-ink transition-colors">Sign Up</a>
+    </div>
+  </div>
+</footer>
+{% endblock %}

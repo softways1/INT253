@@ -1,0 +1,181 @@
+{% extends 'accounts/auth_base.html' %}
+
+{% block title %}Create Clinic Account | Rural Health Tele-Triage{% endblock %}
+
+{% block auth_content %}
+<div class="mb-6">
+  <span class="priority-badge priority-badge--purple mb-3">Hospital Registration</span>
+  <h1 class="text-2xl font-bold tracking-tight text-ink">Create your clinic account</h1>
+  <p class="text-sm text-zinc-500 mt-1.5">
+    Set up your isolated priority queue and waiting-room display in under two minutes.
+  </p>
+</div>
+
+{% if errors.general %}
+<div class="mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs font-medium text-red-800" role="alert">
+  {{ errors.general }}
+</div>
+{% endif %}
+
+<form method="post" action="/signup/" id="signup-form" novalidate class="space-y-4">
+  {% csrf_token %}
+
+  <div>
+    <label for="id_email" class="block text-xs font-semibold text-zinc-700 mb-1.5">Clinic Email Address</label>
+    <input
+      type="email"
+      id="id_email"
+      name="email"
+      value="{{ email|default:'' }}"
+      autocomplete="email"
+      placeholder="doctor@ruralphc.org"
+      required
+      class="field-input {% if errors.email %}field-input--error{% endif %}"
+    />
+    <p id="email-inline-error" class="mt-1.5 text-xs text-red-600 {% if not errors.email %}hidden{% endif %}">
+      {{ errors.email }}
+    </p>
+  </div>
+
+  <div>
+    <label for="id_password" class="block text-xs font-semibold text-zinc-700 mb-1.5">Password</label>
+    <div class="relative">
+      <input
+        type="password"
+        id="id_password"
+        name="password"
+        autocomplete="new-password"
+        placeholder="At least 8 characters"
+        required
+        data-strength-source="signup-strength-meter"
+        class="field-input pr-11 {% if errors.password %}field-input--error{% endif %}"
+      />
+      <button
+        type="button"
+        data-toggle-password="id_password"
+        aria-label="Show password"
+        class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-800 p-1 rounded-lg cursor-pointer"
+      >
+        <svg data-eye-open width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg data-eye-closed class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+          <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+          <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+          <line x1="2" x2="22" y1="2" y2="22" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="signup-strength-meter" class="mt-2.5 space-y-1.5">
+      <div class="strength-bars">
+        <span class="strength-bar"></span>
+        <span class="strength-bar"></span>
+        <span class="strength-bar"></span>
+        <span class="strength-bar"></span>
+      </div>
+      <div class="flex items-center justify-between text-[11px]">
+        <span data-strength-label class="font-medium text-zinc-500">Enter at least 8 characters</span>
+      </div>
+    </div>
+
+    {% if errors.password %}
+    <p class="mt-1.5 text-xs text-red-600">{{ errors.password }}</p>
+    {% endif %}
+  </div>
+
+  <div>
+    <label for="id_confirm_password" class="block text-xs font-semibold text-zinc-700 mb-1.5">Confirm Password</label>
+    <div class="relative">
+      <input
+        type="password"
+        id="id_confirm_password"
+        name="confirm_password"
+        autocomplete="new-password"
+        placeholder="Re-enter your password"
+        required
+        class="field-input pr-11 {% if errors.confirm_password %}field-input--error{% endif %}"
+      />
+      <button
+        type="button"
+        data-toggle-password="id_confirm_password"
+        aria-label="Show confirm password"
+        class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-800 p-1 rounded-lg cursor-pointer"
+      >
+        <svg data-eye-open width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg data-eye-closed class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+          <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+          <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+          <line x1="2" x2="22" y1="2" y2="22" />
+        </svg>
+      </button>
+    </div>
+    <p id="confirm-inline-error" class="mt-1.5 text-xs text-red-600 {% if not errors.confirm_password %}hidden{% endif %}">
+      {{ errors.confirm_password }}
+    </p>
+  </div>
+
+  <button type="submit" class="btn-pill btn-pill--black btn-pill--lg w-full mt-2">
+    Create Clinic Account
+  </button>
+</form>
+
+<p class="mt-6 text-center text-xs text-zinc-500">
+  Already registered?
+  <a href="/signin/" class="font-semibold text-ink hover:underline">Log in</a>
+</p>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    const form = document.getElementById('signup-form');
+    const emailEl = document.getElementById('id_email');
+    const pwdEl = document.getElementById('id_password');
+    const confirmEl = document.getElementById('id_confirm_password');
+    const emailErr = document.getElementById('email-inline-error');
+    const confirmErr = document.getElementById('confirm-inline-error');
+
+    function validateConfirm() {
+      if (!confirmEl.value) {
+        confirmErr.classList.add('hidden');
+        confirmEl.classList.remove('field-input--error');
+        return true;
+      }
+      if (pwdEl.value !== confirmEl.value) {
+        confirmErr.textContent = 'Passwords do not match.';
+        confirmErr.classList.remove('hidden');
+        confirmEl.classList.add('field-input--error');
+        return false;
+      }
+      confirmErr.classList.add('hidden');
+      confirmEl.classList.remove('field-input--error');
+      return true;
+    }
+
+    confirmEl.addEventListener('input', validateConfirm);
+    pwdEl.addEventListener('input', validateConfirm);
+
+    form.addEventListener('submit', (e) => {
+      let ok = true;
+      if (!emailEl.value.trim() || !emailEl.value.includes('@')) {
+        emailErr.textContent = 'Please enter a valid clinic email address.';
+        emailErr.classList.remove('hidden');
+        emailEl.classList.add('field-input--error');
+        ok = false;
+      } else {
+        emailErr.classList.add('hidden');
+        emailEl.classList.remove('field-input--error');
+      }
+      if (!validateConfirm()) ok = false;
+      if (!ok) e.preventDefault();
+    });
+  })();
+</script>
+{% endblock %}

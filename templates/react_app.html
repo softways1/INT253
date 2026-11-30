@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rural Health Tele-Triage: clinical priority queue, nurse intake with prescription OCR, and live waiting-room board for rural clinics."
+    />
+    <title>{{ page_title|default:"Rural Health Tele-Triage" }}</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect width='24' height='24' rx='6' fill='%23F2EEFE' stroke='none'/><path d='M22 12h-4l-3 9L9 3l-3 9H2'/></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+            },
+            colors: {
+              ink: '#0A0A0A',
+              canvas: '#F6F6F7',
+              lavender: {
+                DEFAULT: '#9F85F5',
+                hover: '#8B6FF0',
+                soft: '#F2EEFE',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=pinkblue8" />
+    <link rel="stylesheet" href="{% static 'css/app.css' %}?v=pinkblue8" />
+  </head>
+  <body>
+    <div id="root"></div>
+    {{ app_props|json_script:"app-props" }}
+    <script type="module" src="{% static 'react/assets/main.js' %}?v=react7"></script>
+  </body>
+</html>
